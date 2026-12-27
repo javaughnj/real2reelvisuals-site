@@ -41,7 +41,7 @@ function run(){
   });
   /* Compare dialog price (dialog only) */
   var dlg=document.querySelector('[role=dialog],dialog');
-  if(dlg&&vis(dlg)){var sels2=[].slice.call(dlg.querySelectorAll('select')).filter(function(s){return /Unforgettable/.test(s.textContent)});
+  if(false&&dlg&&vis(dlg)){var sels2=[].slice.call(dlg.querySelectorAll('select')).filter(function(s){return /Unforgettable/.test(s.textContent)});
    if(sels2.length){var m2=sels2[0].options[sels2[0].selectedIndex].text.match(/\$[0-9,]+/);
     dlg.querySelectorAll('div,span,td,th').forEach(function(e){if(e.children.length===0&&T(e)==='$0'&&m2)e.textContent=m2[0]})}}
   /* Builder $0 rows hidden; total not polluted */
