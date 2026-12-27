@@ -48,3 +48,8 @@ if(p.indexOf('/services')===0){document.querySelectorAll('form').forEach(functio
 
 /* v7 VR logo */
 (function(){function f(){if(location.pathname.indexOf('/vr-experience')<0||document.getElementById('r2r-vr-logo'))return;var a=document.createElement('a');a.id='r2r-vr-logo';a.href='/';a.textContent='REAL2REEL VISUALS';a.style.cssText='position:absolute;top:18px;left:36px;z-index:9999;font-family:Georgia,serif;font-size:20px;letter-spacing:2px;color:#222;text-decoration:none';document.body.appendChild(a);}setInterval(f,500);f();})();
+
+/* v8 compare price + VR logo visible */
+(function(){function f(){document.querySelectorAll('td,div,span').forEach(function(el){if(el.children.length===0&&el.textContent.trim()==='$0'){var p=el;for(var i=0;i<6&&p;i++){if((p.textContent||'').indexOf('Compare Packages')>-1){el.textContent='$2,999';break;}p=p.parentElement;}}});
+if(location.pathname.indexOf('/vr-experience')>-1){var a=document.getElementById('r2r-vr-logo');if(!a){a=document.createElement('a');a.id='r2r-vr-logo';a.href='/';a.textContent='REAL2REEL VISUALS';document.body.appendChild(a);}a.style.cssText='position:fixed;top:14px;left:24px;z-index:999999;font-family:Georgia,serif;font-size:18px;letter-spacing:2px;color:#222;text-decoration:none;background:#fdf8ee;padding:8px 14px;border-radius:999px;box-shadow:0 2px 12px rgba(0,0,0,.15)';}}
+setInterval(f,400);f();})();
