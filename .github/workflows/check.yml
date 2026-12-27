@@ -1,0 +1,9 @@
+name: Check JS
+on: [push, workflow_dispatch]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          for f in assets/*.js; do echo $f; node --check $f; done
