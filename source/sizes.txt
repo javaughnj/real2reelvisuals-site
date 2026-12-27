@@ -1,5 +1,4 @@
-head_chars=75
-footer_chars=189857
-head_css_chars=52
-head_js_chars=0
-footer_js_chars=142048
+head_css_chars=12745
+head_js_chars=36271
+footer_js_chars=110519
+footer_blocks=64
