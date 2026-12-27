@@ -59,3 +59,6 @@ setInterval(f,400);f();})();
 if(window.innerWidth>=992)document.querySelectorAll('nav[aria-label="Mobile menu"]').forEach(function(n){n.remove();});
 if(location.pathname.indexOf('/vr-experience')>-1){var a=document.getElementById('r2r-vr-logo');if(a)a.style.cssText='position:fixed;top:64px;left:24px;z-index:999999;font-family:Georgia,serif;font-size:18px;letter-spacing:2px;color:#222;text-decoration:none;background:#fdf8ee;padding:8px 14px;border-radius:999px;box-shadow:0 2px 12px rgba(0,0,0,.2)';}}
 setInterval(f,300);f();})();
+
+/* v10 role dialog compare */
+(function(){function f(){document.querySelectorAll('[role="dialog"] td, dialog td, td').forEach(function(td){if(td.textContent.trim()==='$0'&&td.closest('[role="dialog"],dialog'))td.textContent='$2,999';});}setInterval(f,300);f();})();
