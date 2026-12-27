@@ -3,4 +3,4 @@ footer_chars=49622
 head_css_chars=12866
 head_js_chars=36043
 footer_js_chars=40761
-head_start=3047 head_end=52657 footer_start=152216 footer_end=201838
+head_styles=22 head_scripts=23 footer_scripts=30
