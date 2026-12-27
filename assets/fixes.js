@@ -53,3 +53,10 @@ document.querySelectorAll('div').forEach(function(e){var t=e.textContent.replace
 var prices={'The Unforgettable':'$2,999','The Noble Wedding':'$3,799','The Grand Wedding':'$4,499','The Luxury Experience':'$7,999'};
 document.querySelectorAll('table tr').forEach(function(r){var c=r.querySelectorAll('th,td');if(c.length>2&&c[0].textContent.trim()==='Price'){var sels=document.querySelectorAll('dialog select, [role=dialog] select');for(var i=1;i<c.length;i++){if(c[i].textContent.trim()==='$0'&&sels[i-1]){var name=sels[i-1].options[sels[i-1].selectedIndex].text.split(' —')[0].split(' -')[0].trim();if(prices[name])c[i].textContent=prices[name]}}}});
 }catch(e){}},700);
+
+/* v3 compare keys + builder rows */
+setInterval(function(){try{
+var prices={'The Unforgettable Wedding':'$2,999','The Noble Wedding':'$3,799','The Grand Wedding':'$4,499','The Royal Wedding (VR Experience)':'$7,999'};
+document.querySelectorAll('table tr').forEach(function(r){var c=r.querySelectorAll('th,td');if(c.length>2&&c[0].textContent.trim()==='Price'){var sels=document.querySelectorAll('dialog select');for(var i=1;i<c.length;i++){if(c[i].textContent.trim()==='$0'&&sels[i-1]){var name=sels[i-1].options[sels[i-1].selectedIndex].text.split(' —')[0].trim();if(prices[name])c[i].textContent=prices[name]}}}});
+document.querySelectorAll('div,li').forEach(function(e){var t=e.textContent.replace(/\s+/g,' ').trim();if(t.length<70&&/^(Additional crew|Deliverables and add-ons|VR)\b/.test(t)&&/\$0$/.test(t))e.style.display='none'});
+}catch(e){}},700);
