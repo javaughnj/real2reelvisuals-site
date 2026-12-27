@@ -14,31 +14,34 @@ jobs:
         run: |
           python3 - <<'PY'
           import urllib.request, re, os
+          from html.parser import HTMLParser
           req=urllib.request.Request('https://real2reelvisuals.webflow.io/',headers={'User-Agent':'Mozilla/5.0'})
           html=urllib.request.urlopen(req,timeout=60).read().decode('utf-8','replace')
-          he=html.index('</head>')
-          hs=html.index('<style')
-          head=html[hs:he].strip()
+          he=html.index('</head>'); hs=html.index('<style'); head=html[hs:he].strip()
           src_ends=[m.end() for m in re.finditer(r'<script[^>]*src=[^>]*></script>',html)]
-          fs=html.index('<script',max(src_ends))
-          fe=html.rindex('</body>')
-          footer=html[fs:fe].strip()
+          fs=html.index('<script',max(src_ends)); fe=html.rindex('</body>'); footer=html[fs:fe].strip()
+          class P(HTMLParser):
+              def __init__(s):
+                  super().__init__(convert_charrefs=False); s.cur=None; s.styles=[]; s.scripts=[]
+              def handle_starttag(s,tag,attrs):
+                  if tag in ('style','script'): s.cur=[tag,'']
+              def handle_data(s,d):
+                  if s.cur: s.cur[1]+=d
+              def handle_endtag(s,tag):
+                  if s.cur and s.cur[0]==tag:
+                      (s.styles if tag=='style' else s.scripts).append(s.cur[1]); s.cur=None
+          hp=P(); hp.feed(head); fp=P(); fp.feed(footer)
+          css='\n'.join(hp.styles); hjs='\n;\n'.join(hp.scripts); fjs='\n;\n'.join(fp.scripts)
           os.makedirs('assets',exist_ok=True); os.makedirs('source',exist_ok=True)
-          css='\n'.join(re.findall(r'<style[^>]*>(.*?)</style>',head,re.S))
-          hjs='\n;\n'.join(re.findall(r'<script[^>]*>(.*?)</script>',head,re.S))
-          fjs='\n;\n'.join(re.findall(r'<script[^>]*>(.*?)</script>',footer,re.S))
-          open('source/head.html','w').write(head)
-          open('source/footer.html','w').write(footer)
-          open('assets/head.css','w').write(css)
-          open('assets/head.js','w').write(hjs)
-          open('assets/footer.js','w').write(fjs)
-          open('source/sizes.txt','w').write(f'head_chars={len(head)}\nfooter_chars={len(footer)}\nhead_css_chars={len(css)}\nhead_js_chars={len(hjs)}\nfooter_js_chars={len(fjs)}\nhead_start={hs} head_end={he} footer_start={fs} footer_end={fe}\n')
-          print(len(head),len(footer),len(css),len(hjs),len(fjs))
+          open('source/head.html','w').write(head); open('source/footer.html','w').write(footer)
+          open('assets/head.css','w').write(css); open('assets/head.js','w').write(hjs); open('assets/footer.js','w').write(fjs)
+          open('source/sizes.txt','w').write(f'head_chars={len(head)}\nfooter_chars={len(footer)}\nhead_css_chars={len(css)}\nhead_js_chars={len(hjs)}\nfooter_js_chars={len(fjs)}\nhead_styles={len(hp.styles)} head_scripts={len(hp.scripts)} footer_scripts={len(fp.scripts)}\n')
+          print(len(head),len(footer),len(css),len(hjs),len(fjs),len(hp.styles),len(hp.scripts),len(fp.scripts))
           PY
       - name: Commit extracted code
         run: |
           git config user.name github-actions
           git config user.email github-actions@github.com
           git add assets source
-          git diff --cached --quiet || git commit -m 'Extract exact head and footer custom code'
+          git diff --cached --quiet || git commit -m 'Parse exact head and footer blocks'
           git push
