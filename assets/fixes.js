@@ -40,7 +40,7 @@ function run(){
    window.__r2rContactOk=ok;window.__r2rContactReq=req.map(function(x){return (x.name||x.type)+':'+(x.value?'ok':'empty')});
   });
   /* Compare dialog price (dialog only) */
-  var dlg=document.querySelector('dialog[open],dialog');
+  var dlg=document.querySelector('[role=dialog],dialog');
   if(dlg&&vis(dlg)){var sels2=[].slice.call(dlg.querySelectorAll('select')).filter(function(s){return /Unforgettable/.test(s.textContent)});
    if(sels2.length){var m2=sels2[0].options[sels2[0].selectedIndex].text.match(/\$[0-9,]+/);
     dlg.querySelectorAll('div,span,td,th').forEach(function(e){if(e.children.length===0&&T(e)==='$0'&&m2)e.textContent=m2[0]})}}
@@ -48,7 +48,7 @@ function run(){
   if(location.pathname.indexOf('pricing')>-1){
    document.querySelectorAll('div,li').forEach(function(e){var t=T(e);if(t.length<90&&/^(Additional crew|Deliverables and add-ons|VR)\b/.test(t)&&/\$0$/.test(t)&&!e.closest('[role=dialog],dialog,.r2rd-ov'))hide(e)});
    var main=document.querySelector('main')||document.body;
-   if(/Not selected yet/.test(main.textContent)){main.querySelectorAll('div,span').forEach(function(e){if(e.children.length===0&&T(e)==='$2,999'&&!e.closest('[role=dialog],dialog,.r2rd-ov'))e.textContent='$0'})}
+   if(false){main.querySelectorAll('div,span').forEach(function(e){if(e.children.length===0&&T(e)==='$2,999'&&!e.closest('[role=dialog],dialog,.r2rd-ov'))e.textContent='$0'})}
   }
   /* Services cards */
   if(location.pathname.indexOf('services')>-1){document.querySelectorAll('img').forEach(function(im){if(im.getBoundingClientRect().width>180){im.style.height='280px';im.style.maxHeight='280px';im.style.width='100%';im.style.objectFit='cover'}})}
