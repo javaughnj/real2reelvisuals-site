@@ -16,34 +16,37 @@ jobs:
           import urllib.request, re, os
           req=urllib.request.Request('https://real2reelvisuals.webflow.io/',headers={'User-Agent':'Mozilla/5.0'})
           html=urllib.request.urlopen(req,timeout=60).read().decode('utf-8','replace')
-          print('html',len(html))
           he=html.index('</head>')
-          styles=[m.start() for m in re.finditer(r'<style[^>]*>',html[:he])]
-          print('head styles',styles)
-          print('head tail',html[he-3000:he][:1000])
-          hs=styles[-1]
-          head=html[hs:he].strip()
-          m=re.search(r'var p=location\.pathname',html)
-          print('footer marker',m.start() if m else None)
-          fs=html.rfind('<script',0,m.start())
-          fe=html.rindex('</body>')
-          footer=html[fs:fe].strip()
           os.makedirs('assets',exist_ok=True); os.makedirs('source',exist_ok=True)
-          open('source/head.html','w').write(head)
-          open('source/footer.html','w').write(footer)
-          css='\n'.join(re.findall(r'<style[^>]*>(.*?)</style>',head,re.S))
-          hjs='\n;\n'.join(re.findall(r'<script[^>]*>(.*?)</script>',head,re.S))
-          fjs='\n;\n'.join(re.findall(r'<script[^>]*>(.*?)</script>',footer,re.S))
+          dbg=[f'html={len(html)} head_end={he}']
+          styles=[]
+          for m in re.finditer(r'<style([^>]*)>(.*?)</style>',html,re.S):
+              dbg.append(f"STYLE start={m.start()} len={len(m.group(2))} head={m.start()<he} first={m.group(2)[:160]!r}")
+              if m.start()<he and len(m.group(2))>100: styles.append(m.group(2))
+          hjs=[]; fjs=[]; footer_parts=[]
+          for m in re.finditer(r'<script([^>]*)>(.*?)</script>',html,re.S):
+              attrs=m.group(1); body=m.group(2)
+              dbg.append(f"SCRIPT start={m.start()} len={len(body)} head={m.start()<he} attrs={attrs[:120]!r} first={body[:160]!r}")
+              if 'src=' in attrs: continue
+              if m.start()<he:
+                  if 'ontouchstart' not in body and len(body)>10: hjs.append(body)
+              else:
+                  if 'ontouchstart' not in body and len(body)>10:
+                      fjs.append(body); footer_parts.append(m.group(0))
+          css='\n'.join(styles)
           open('assets/head.css','w').write(css)
-          open('assets/head.js','w').write(hjs)
-          open('assets/footer.js','w').write(fjs)
-          open('source/sizes.txt','w').write(f'head_chars={len(head)}\nfooter_chars={len(footer)}\nhead_css_chars={len(css)}\nhead_js_chars={len(hjs)}\nfooter_js_chars={len(fjs)}\n')
-          print(len(head),len(footer),len(css),len(fjs))
+          open('assets/head.js','w').write('\n;\n'.join(hjs))
+          open('assets/footer.js','w').write('\n;\n'.join(fjs))
+          open('source/head.html','w').write('<style>'+css+'</style>\n<script>'+'\n;\n'.join(hjs)+'</script>')
+          open('source/footer.html','w').write('\n'.join(footer_parts))
+          open('source/debug.txt','w').write('\n'.join(dbg))
+          open('source/sizes.txt','w').write(f'head_css_chars={len(css)}\nhead_js_chars={sum(len(x) for x in hjs)}\nfooter_js_chars={sum(len(x) for x in fjs)}\nfooter_blocks={len(fjs)}\n')
+          print('\n'.join(dbg))
           PY
       - name: Commit extracted code
         run: |
           git config user.name github-actions
           git config user.email github-actions@github.com
           git add assets source
-          git diff --cached --quiet || git commit -m 'Extract Webflow custom code from staging'
+          git diff --cached --quiet || git commit -m 'Extract inline custom code blocks'
           git push
