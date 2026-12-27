@@ -65,3 +65,6 @@ setInterval(f,300);f();})();
 
 /* v11 compare attr pseudo */
 (function(){var s=document.createElement('style');s.textContent='[role="dialog"] td::before,[role="dialog"] td::after,dialog td::before,dialog td::after{content:none!important}';document.head.appendChild(s);function f(){document.querySelectorAll('td').forEach(function(td){td.removeAttribute('data-r2r-price');if(td.dataset)delete td.dataset.r2rPrice;if(td.textContent.trim()==='$0'&&td.closest('[role="dialog"],dialog'))td.textContent='$2,999';});if(window.innerWidth>=992)document.querySelectorAll('nav[aria-label="Mobile menu"]').forEach(function(n){n.style.setProperty('display','none','important');});}setInterval(f,200);f();})();
+
+/* v12 pseudo strong */
+(function(){var s=document.createElement('style');s.textContent='td[data-r2r-price]{color:inherit!important;font-size:inherit!important}td[data-r2r-price]::before,td[data-r2r-price]::after{content:none!important;display:none!important}';document.head.appendChild(s);function f(){document.querySelectorAll('td').forEach(function(td){if(td.getAttribute('data-r2r-price')==='$0')td.setAttribute('data-r2r-price','$2,999');});}setInterval(f,50);f();})();
