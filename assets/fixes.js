@@ -127,10 +127,6 @@ window.addEventListener('click',function(ev){if(!/(photoshoots|wedding-gallery|e
 })();
 
 
-/* v12 removed pricefix */ if(false)
-(function(){var st=document.createElement('style');st.textContent='.r2r-pricefix{font-size:0!important}.r2r-pricefix::after{content:attr(data-price);font-size:16px}';document.head.appendChild(st);function run(){try{
-if(location.pathname.indexOf('pricing')>-1){document.querySelectorAll('div,li').forEach(function(e){var t=e.textContent.replace(/\s+/g,' ').trim();if(t.length<100&&/^(Additional crew|Deliverables and add-ons|VR)\b/.test(t)&&/\s\$0$/.test(t)&&!e.closest('[role=dialog],dialog,.r2rd-ov'))e.style.setProperty('display','none','important')});var dlg=document.querySelector('dialog');if(dlg){var s=[].slice.call(dlg.querySelectorAll('select')).filter(function(x){return /Unforgettable/.test(x.textContent)});if(s.length){var m=s[0].options[s[0].selectedIndex].text.match(/\$[0-9,]+/);dlg.querySelectorAll('*').forEach(function(e){if(e.children.length===0&&e.textContent.trim()==='$0'&&m){e.textContent=m[0];e.classList.add('r2r-pricefix');e.setAttribute('data-price',m[0])}})}}}
-}catch(e){}}setInterval(run,10);run()})();
 
 
 /* v13 row-climb builder/compare, VR transform, Book smallest ancestor */
