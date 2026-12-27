@@ -46,3 +46,10 @@ once();tick();setInterval(function(){once();tick()},700);
 
 /* Grand price consistency: pricing card $4,999 -> $4,499 (matches compare/home) */
 setInterval(function(){document.querySelectorAll('div,h3,h4,p,span').forEach(function(e){if(e.children.length===0&&e.textContent.trim()==='$4,999')e.textContent='$4,499'})},700);
+
+/* Compare Price $0 + builder $0 rows v2 */
+setInterval(function(){try{
+document.querySelectorAll('div').forEach(function(e){var t=e.textContent.replace(/\s+/g,' ').trim();if(e.children.length<=3&&/^(Additional crew|Deliverables and add-ons|VR)(\([^)]*\))?\s*\$0$/.test(t))e.style.display='none'});
+var prices={'The Unforgettable':'$2,999','The Noble Wedding':'$3,799','The Grand Wedding':'$4,499','The Luxury Experience':'$7,999'};
+document.querySelectorAll('table tr').forEach(function(r){var c=r.querySelectorAll('th,td');if(c.length>2&&c[0].textContent.trim()==='Price'){var sels=document.querySelectorAll('dialog select, [role=dialog] select');for(var i=1;i<c.length;i++){if(c[i].textContent.trim()==='$0'&&sels[i-1]){var name=sels[i-1].options[sels[i-1].selectedIndex].text.split(' —')[0].split(' -')[0].trim();if(prices[name])c[i].textContent=prices[name]}}}});
+}catch(e){}},700);
