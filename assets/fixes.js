@@ -73,3 +73,15 @@ var sels=[].slice.call(document.querySelectorAll('select')).filter(function(s){r
 if(sels.length<2)return;
 document.querySelectorAll('div,span,td,th').forEach(function(e){if(e.children.length===0&&e.textContent.trim()==='Price'&&e.nextElementSibling&&e.nextElementSibling.textContent.trim()==='$0'){var m=sels[0].options[sels[0].selectedIndex].text.match(/\$[0-9,]+/);if(m)e.nextElementSibling.textContent=m[0]}});
 }catch(e){}},700);
+
+/* v6 */
+(function(){function run(){try{
+var sels=[].slice.call(document.querySelectorAll('select')).filter(function(s){return /Unforgettable/.test(s.textContent)});
+if(sels.length>=2){var m=sels[0].options[sels[0].selectedIndex].text.match(/\$[0-9,]+/);document.querySelectorAll('div,span,td,th').forEach(function(e){if(e.children.length===0&&e.textContent.trim()==='$0'&&m)e.textContent=m[0]})}
+document.querySelectorAll('div,li').forEach(function(e){var t=e.textContent.replace(/\s+/g,' ').trim();if(t.length<80&&/^(Additional crew|Deliverables and add-ons|VR)\b/.test(t)&&/\$0$/.test(t))e.style.setProperty('display','none','important')});
+var seen={};document.querySelectorAll('div,p,span').forEach(function(e){var t=e.textContent.replace(/\s+/g,' ').trim();if(/^Selected:/.test(t)&&t.length<80){if(seen[t])e.style.setProperty('display','none','important');seen[t]=1}});
+if(location.pathname.indexOf('vr')>-1&&!document.body.dataset.r2rVr2){var hs=[].slice.call(document.querySelectorAll('h1,h2,h3'));var ben=hs.filter(function(h){return /Why couples add VR|Benefits of VR/.test(h.textContent)})[0];var hero=hs.filter(function(h){return /Test It Out/.test(h.textContent)})[0];if(ben&&hero){var b=ben;for(var i=0;i<7&&b.parentElement;i++){if(b.parentElement.textContent.indexOf('Test It Out')>-1)break;b=b.parentElement}var h=hero;for(var j=0;j<7&&h.parentElement;j++){if(h.parentElement.contains(b))break;h=h.parentElement}if(h.parentElement){h.parentElement.insertBefore(b,h.nextSibling);document.body.dataset.r2rVr2=1}}}
+}catch(e){}}
+run();setInterval(run,250);
+document.addEventListener('click',function(ev){var im=ev.target.closest&&ev.target.closest('figure img,img');if(im&&location.pathname.indexOf('photoshoots')>-1&&im.getBoundingClientRect().width>150){ev.preventDefault();ev.stopPropagation();var o=document.createElement('div');o.className='r2r-lightbox';o.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:99999;display:flex;align-items:center;justify-content:center;cursor:zoom-out';o.innerHTML='<img style="max-width:94vw;max-height:94vh;object-fit:contain" alt="">';o.firstChild.src=im.currentSrc||im.src;o.onclick=function(){o.remove()};document.body.appendChild(o)}},true);
+})();
