@@ -1,8 +1,7 @@
-name: inspect-patch
+name: source-patch2
 on:
   push:
     paths: ['.github/workflows/inspect.yml']
-  workflow_dispatch:
 permissions:
   contents: write
 jobs:
@@ -10,24 +9,21 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Inspect and patch source
-        run: |
+      - run: |
           python3 - <<'PY'
           import re,pathlib
-          for fn in ['assets/footer.js','assets/head.js','assets/fixes.js']:
-              s=pathlib.Path(fn).read_text(errors='ignore')
-              print(fn,len(s),'honeybook',s.lower().count('honeybook'),'BOOK YOUR DATE',s.upper().count('BOOK YOUR DATE'))
-              for m in re.finditer(r'honeybook',s,re.I):
-                  print('CTX',fn,s[max(0,m.start()-220):m.start()+220].replace(chr(10),' ')[:440])
           for fn in ['assets/footer.js','assets/head.js']:
-              p=pathlib.Path(fn);s=p.read_text(errors='ignore')
-              s2=re.sub(r'https://www\.honeybook\.com/[^\'"` )]+','/contact-us',s)
-              if s2!=s:p.write_text(s2);print('patched',fn)
+              s=pathlib.Path(fn).read_text(errors='ignore')
+              for term in ['Additional crew','Deliverables and add-ons','Enlarge','Selected:']:
+                  for m in re.finditer(re.escape(term),s):
+                      print('CTX',fn,term,s[max(0,m.start()-300):m.start()+300].replace(chr(10),' ')[:600])
+              # remove builder row label strings at source
+              s2=s.replace('Additional crew ($150/hr each)','').replace('Deliverables and add-ons','')
+              if s2!=s:pathlib.Path(fn).write_text(s2);print('patched labels',fn)
           PY
-      - name: Commit
-        run: |
+      - run: |
           git config user.name github-actions
           git config user.email github-actions@github.com
           git add assets/footer.js assets/head.js
-          git diff --cached --quiet || git commit -m 'Kill HoneyBook handler at source'
+          git diff --cached --quiet || git commit -m 'Source builder row labels removed'
           git push
