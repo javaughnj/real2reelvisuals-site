@@ -1,0 +1,42 @@
+name: Extract Webflow custom code
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/extract-custom-code.yml']
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract from staging
+        run: |
+          python3 - <<'PY'
+          import urllib.request, re, os
+          html=urllib.request.urlopen('https://real2reelvisuals.webflow.io/',timeout=60).read().decode('utf-8','replace')
+          hs=html.rfind('<style>',0,html.index('body{background:#f7f3ed'))
+          he=html.index('</head>')
+          head=html[hs:he].strip()
+          fs=html.index('<script>(function(){var p=location.pathname')
+          fe=html.rindex('</body>')
+          footer=html[fs:fe].strip()
+          os.makedirs('assets',exist_ok=True); os.makedirs('source',exist_ok=True)
+          open('source/head.html','w').write(head)
+          open('source/footer.html','w').write(footer)
+          css='\n'.join(re.findall(r'<style[^>]*>(.*?)</style>',head,re.S))
+          hjs='\n;\n'.join(re.findall(r'<script[^>]*>(.*?)</script>',head,re.S))
+          fjs='\n;\n'.join(re.findall(r'<script[^>]*>(.*?)</script>',footer,re.S))
+          open('assets/head.css','w').write(css)
+          open('assets/head.js','w').write(hjs)
+          open('assets/footer.js','w').write(fjs)
+          open('source/sizes.txt','w').write(f'head_chars={len(head)}\nfooter_chars={len(footer)}\nhead_css_chars={len(css)}\nhead_js_chars={len(hjs)}\nfooter_js_chars={len(fjs)}\n')
+          print(len(head),len(footer),len(css),len(fjs))
+          PY
+      - name: Commit extracted code
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add assets source
+          git diff --cached --quiet || git commit -m 'Extract Webflow custom code from staging'
+          git push
