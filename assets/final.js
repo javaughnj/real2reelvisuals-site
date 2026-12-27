@@ -45,3 +45,6 @@ if(p.indexOf('/services')===0){document.querySelectorAll('form').forEach(functio
 }setInterval(fix,600);fix();})();
 /* v6 hide hamburger/mobile menu desktop */
 (function(){var s=document.createElement('style');s.textContent='@media(min-width:992px){button[aria-label="Open menu"]{display:none!important}nav[aria-label="Mobile menu"]{display:none!important}}';document.head.appendChild(s);})();
+
+/* v7 VR logo */
+(function(){function f(){if(location.pathname.indexOf('/vr-experience')<0||document.getElementById('r2r-vr-logo'))return;var a=document.createElement('a');a.id='r2r-vr-logo';a.href='/';a.textContent='REAL2REEL VISUALS';a.style.cssText='position:absolute;top:18px;left:36px;z-index:9999;font-family:Georgia,serif;font-size:20px;letter-spacing:2px;color:#222;text-decoration:none';document.body.appendChild(a);}setInterval(f,500);f();})();
