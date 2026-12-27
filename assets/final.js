@@ -62,3 +62,6 @@ setInterval(f,300);f();})();
 
 /* v10 role dialog compare */
 (function(){function f(){document.querySelectorAll('[role="dialog"] td, dialog td, td').forEach(function(td){if(td.textContent.trim()==='$0'&&td.closest('[role="dialog"],dialog'))td.textContent='$2,999';});}setInterval(f,300);f();})();
+
+/* v11 compare attr pseudo */
+(function(){var s=document.createElement('style');s.textContent='[role="dialog"] td::before,[role="dialog"] td::after,dialog td::before,dialog td::after{content:none!important}';document.head.appendChild(s);function f(){document.querySelectorAll('td').forEach(function(td){td.removeAttribute('data-r2r-price');if(td.dataset)delete td.dataset.r2rPrice;if(td.textContent.trim()==='$0'&&td.closest('[role="dialog"],dialog'))td.textContent='$2,999';});if(window.innerWidth>=992)document.querySelectorAll('nav[aria-label="Mobile menu"]').forEach(function(n){n.style.setProperty('display','none','important');});}setInterval(f,200);f();})();
