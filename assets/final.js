@@ -43,3 +43,5 @@ if(window.innerWidth>=992){document.querySelectorAll('button').forEach(function(
 document.querySelectorAll('nav[aria-label="Mobile menu"]').forEach(function(nav){if(!document.body.classList.contains('menu-open'))nav.style.setProperty('display','none','important');});
 if(p.indexOf('/services')===0){document.querySelectorAll('form').forEach(function(f){if(f.textContent.indexOf('Subscribe')>-1&&!f.dataset.r2rMoved){f.dataset.r2rMoved='1';var wrap=f.parentElement;document.body.appendChild(wrap&&wrap.textContent.indexOf('Stay up to date')>-1?wrap:f);}});}
 }setInterval(fix,600);fix();})();
+/* v6 hide hamburger/mobile menu desktop */
+(function(){var s=document.createElement('style');s.textContent='@media(min-width:992px){button[aria-label="Open menu"]{display:none!important}nav[aria-label="Mobile menu"]{display:none!important}}';document.head.appendChild(s);})();
