@@ -49,28 +49,6 @@ if(p.indexOf('/services')===0){document.querySelectorAll('form').forEach(functio
 /* v7 VR logo */
 (function(){function f(){if(location.pathname.indexOf('/vr-experience')<0||document.getElementById('r2r-vr-logo'))return;var a=document.createElement('a');a.id='r2r-vr-logo';a.href='/';a.textContent='REAL2REEL VISUALS';a.style.cssText='position:absolute;top:18px;left:36px;z-index:9999;font-family:Georgia,serif;font-size:20px;letter-spacing:2px;color:#222;text-decoration:none';document.body.appendChild(a);}setInterval(f,500);f();})();
 
-/* v8 compare price + VR logo visible */
-(function(){function f(){document.querySelectorAll('td,div,span').forEach(function(el){if(el.children.length===0&&el.textContent.trim()==='$0'){var p=el;for(var i=0;i<6&&p;i++){if((p.textContent||'').indexOf('Compare Packages')>-1){el.textContent='$2,999';break;}p=p.parentElement;}}});
-if(location.pathname.indexOf('/vr-experience')>-1){var a=document.getElementById('r2r-vr-logo');if(!a){a=document.createElement('a');a.id='r2r-vr-logo';a.href='/';a.textContent='REAL2REEL VISUALS';document.body.appendChild(a);}a.style.cssText='position:fixed;top:14px;left:24px;z-index:999999;font-family:Georgia,serif;font-size:18px;letter-spacing:2px;color:#222;text-decoration:none;background:#fdf8ee;padding:8px 14px;border-radius:999px;box-shadow:0 2px 12px rgba(0,0,0,.15)';}}
-setInterval(f,400);f();})();
 
-/* v9 compare dialog cell + VR menu remove */
-(function(){function f(){document.querySelectorAll('dialog td').forEach(function(td){if(td.textContent.trim()==='$0')td.textContent='$2,999';});
-if(window.innerWidth>=992)document.querySelectorAll('nav[aria-label="Mobile menu"]').forEach(function(n){n.remove();});
-if(location.pathname.indexOf('/vr-experience')>-1){var a=document.getElementById('r2r-vr-logo');if(a)a.style.cssText='position:fixed;top:64px;left:24px;z-index:999999;font-family:Georgia,serif;font-size:18px;letter-spacing:2px;color:#222;text-decoration:none;background:#fdf8ee;padding:8px 14px;border-radius:999px;box-shadow:0 2px 12px rgba(0,0,0,.2)';}}
-setInterval(f,300);f();})();
-
-/* v10 role dialog compare */
-(function(){function f(){document.querySelectorAll('[role="dialog"] td, dialog td, td').forEach(function(td){if(td.textContent.trim()==='$0'&&td.closest('[role="dialog"],dialog'))td.textContent='$2,999';});}setInterval(f,300);f();})();
-
-/* v11 compare attr pseudo */
-(function(){var s=document.createElement('style');s.textContent='[role="dialog"] td::before,[role="dialog"] td::after,dialog td::before,dialog td::after{content:none!important}';document.head.appendChild(s);function f(){document.querySelectorAll('td').forEach(function(td){td.removeAttribute('data-r2r-price');if(td.dataset)delete td.dataset.r2rPrice;if(td.textContent.trim()==='$0'&&td.closest('[role="dialog"],dialog'))td.textContent='$2,999';});if(window.innerWidth>=992)document.querySelectorAll('nav[aria-label="Mobile menu"]').forEach(function(n){n.style.setProperty('display','none','important');});}setInterval(f,200);f();})();
-
-/* v12 pseudo strong */
-(function(){var s=document.createElement('style');s.textContent='td[data-r2r-price]{color:inherit!important;font-size:inherit!important}td[data-r2r-price]::before,td[data-r2r-price]::after{content:none!important;display:none!important}';document.head.appendChild(s);function f(){document.querySelectorAll('td').forEach(function(td){if(td.getAttribute('data-r2r-price')==='$0')td.setAttribute('data-r2r-price','$2,999');});}setInterval(f,50);f();})();
-
-/* v13 compare price cell attr */
-(function(){function f(){var d=document.querySelector('[role=dialog],dialog');if(!d)return;d.querySelectorAll('th').forEach(function(th){th.textContent=th.textContent.replace(/ Experience$/,'').replace(/ \(VR Experience\)$/,' (VR Experience)');});d.querySelectorAll('tr').forEach(function(tr){var cells=tr.querySelectorAll('th,td');if(cells.length>=3&&cells[0].textContent.trim()==='Price'){var sel=d.querySelector('select');var v=sel?sel.value:'';var price='$2,999';if(/Noble/.test(v))price='$3,799';else if(/Grand/.test(v))price='$4,499';else if(/Royal/.test(v))price='$7,999';cells[1].setAttribute('data-r2r-price',price);cells[1].textContent=price;}});}setInterval(f,50);new MutationObserver(f).observe(document.body,{childList:true,subtree:true,characterData:true});f();})();
-
-/* v14 dialog td visible */
-(function(){var s=document.createElement('style');s.textContent='[role=dialog] td,dialog td{color:#222!important;font-size:14px!important;visibility:visible!important;opacity:1!important}[role=dialog] td::before,[role=dialog] td::after,dialog td::before,dialog td::after{content:none!important;display:none!important}';document.head.appendChild(s);function f(){document.querySelectorAll('td').forEach(function(td){td.removeAttribute('data-r2r-price');td.style.setProperty('color','#222','important');td.style.setProperty('font-size','14px','important');td.style.setProperty('visibility','visible','important');});}setInterval(f,100);f();})();
+/* v15 compare price attr only */
+(function(){var s=document.createElement('style');s.textContent='td[data-r2r-price]{color:transparent!important}td[data-r2r-price]::after{content:attr(data-r2r-price)!important;color:#171717!important}';document.head.appendChild(s);function f(){var d=document.querySelector('[role=dialog],dialog');if(!d)return;d.querySelectorAll('tr').forEach(function(tr){var c=tr.querySelectorAll('th,td');if(c.length>=3&&c[0].textContent.trim()==='Price'){var sel=d.querySelector('select'),v=sel?sel.value:'',p='$2,999';if(/Noble/.test(v))p='$3,799';else if(/Grand/.test(v))p='$4,499';else if(/Royal/.test(v))p='$7,999';if(c[1].getAttribute('data-r2r-price')!==p)c[1].setAttribute('data-r2r-price',p);if(c[1].textContent.trim()!==p)c[1].textContent=p;}});}setInterval(f,100);f();})();
