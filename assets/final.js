@@ -68,3 +68,6 @@ setInterval(f,300);f();})();
 
 /* v12 pseudo strong */
 (function(){var s=document.createElement('style');s.textContent='td[data-r2r-price]{color:inherit!important;font-size:inherit!important}td[data-r2r-price]::before,td[data-r2r-price]::after{content:none!important;display:none!important}';document.head.appendChild(s);function f(){document.querySelectorAll('td').forEach(function(td){if(td.getAttribute('data-r2r-price')==='$0')td.setAttribute('data-r2r-price','$2,999');});}setInterval(f,50);f();})();
+
+/* v13 compare price cell attr */
+(function(){function f(){var d=document.querySelector('[role=dialog],dialog');if(!d)return;d.querySelectorAll('th').forEach(function(th){th.textContent=th.textContent.replace(/ Experience$/,'').replace(/ \(VR Experience\)$/,' (VR Experience)');});d.querySelectorAll('tr').forEach(function(tr){var cells=tr.querySelectorAll('th,td');if(cells.length>=3&&cells[0].textContent.trim()==='Price'){var sel=d.querySelector('select');var v=sel?sel.value:'';var price='$2,999';if(/Noble/.test(v))price='$3,799';else if(/Grand/.test(v))price='$4,499';else if(/Royal/.test(v))price='$7,999';cells[1].setAttribute('data-r2r-price',price);cells[1].textContent=price;}});}setInterval(f,50);new MutationObserver(f).observe(document.body,{childList:true,subtree:true,characterData:true});f();})();
