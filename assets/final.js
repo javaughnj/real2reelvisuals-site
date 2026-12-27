@@ -11,3 +11,6 @@ document.addEventListener('click',function(e){var path=e.composedPath?e.composed
 
 /* gallery dedupe */
 (function(){function fix(){if(location.pathname.indexOf('wedding-gallery')<0)return;document.querySelectorAll('a[aria-label^="Open wedding photo"]').forEach(function(a){a.style.setProperty('display','none','important');});document.querySelectorAll('button[aria-label$="by Real2Reel Visuals"]').forEach(function(b){b.style.setProperty('display','none','important');});var seen={};document.querySelectorAll('nav[aria-label="Wedding gallery categories"] a').forEach(function(a){var k=a.textContent.trim();if(seen[k])a.remove();else seen[k]=1;});}fix();setInterval(fix,700);new MutationObserver(fix).observe(document.body,{childList:true,subtree:true});})();
+
+/* builder summary cleanup */
+(function(){function fix(){document.querySelectorAll('div,li,p,span').forEach(function(el){var t=(el.textContent||'').replace(/\s+/g,' ').trim();if(/^(Additional crew|Additional team|Deliverables|Deliverables and add-ons|VR|VR experience)\b.*\$0(\.00)?$/.test(t)&&t.length<90&&el.children.length<5)el.remove();});}fix();setInterval(fix,500);new MutationObserver(fix).observe(document.body,{childList:true,subtree:true});})();
