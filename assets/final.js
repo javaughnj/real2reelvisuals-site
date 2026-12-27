@@ -53,3 +53,9 @@ if(p.indexOf('/services')===0){document.querySelectorAll('form').forEach(functio
 (function(){function f(){document.querySelectorAll('td,div,span').forEach(function(el){if(el.children.length===0&&el.textContent.trim()==='$0'){var p=el;for(var i=0;i<6&&p;i++){if((p.textContent||'').indexOf('Compare Packages')>-1){el.textContent='$2,999';break;}p=p.parentElement;}}});
 if(location.pathname.indexOf('/vr-experience')>-1){var a=document.getElementById('r2r-vr-logo');if(!a){a=document.createElement('a');a.id='r2r-vr-logo';a.href='/';a.textContent='REAL2REEL VISUALS';document.body.appendChild(a);}a.style.cssText='position:fixed;top:14px;left:24px;z-index:999999;font-family:Georgia,serif;font-size:18px;letter-spacing:2px;color:#222;text-decoration:none;background:#fdf8ee;padding:8px 14px;border-radius:999px;box-shadow:0 2px 12px rgba(0,0,0,.15)';}}
 setInterval(f,400);f();})();
+
+/* v9 compare dialog cell + VR menu remove */
+(function(){function f(){document.querySelectorAll('dialog td').forEach(function(td){if(td.textContent.trim()==='$0')td.textContent='$2,999';});
+if(window.innerWidth>=992)document.querySelectorAll('nav[aria-label="Mobile menu"]').forEach(function(n){n.remove();});
+if(location.pathname.indexOf('/vr-experience')>-1){var a=document.getElementById('r2r-vr-logo');if(a)a.style.cssText='position:fixed;top:64px;left:24px;z-index:999999;font-family:Georgia,serif;font-size:18px;letter-spacing:2px;color:#222;text-decoration:none;background:#fdf8ee;padding:8px 14px;border-radius:999px;box-shadow:0 2px 12px rgba(0,0,0,.2)';}}
+setInterval(f,300);f();})();
