@@ -43,3 +43,6 @@ document.addEventListener('click',function(ev){var im=ev.target.closest&&ev.targ
 document.addEventListener('keydown',function(ev){if(ev.key==='Escape'){var o=document.querySelector('.r2r-lightbox');if(o)o.remove()}});
 once();tick();setInterval(function(){once();tick()},700);
 })();
+
+/* Grand price consistency: pricing card $4,999 -> $4,499 (matches compare/home) */
+setInterval(function(){document.querySelectorAll('div,h3,h4,p,span').forEach(function(e){if(e.children.length===0&&e.textContent.trim()==='$4,999')e.textContent='$4,499'})},700);
