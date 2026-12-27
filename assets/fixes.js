@@ -46,9 +46,9 @@ function run(){
     dlg.querySelectorAll('div,span,td,th').forEach(function(e){if(e.children.length===0&&T(e)==='$0'&&m2)e.textContent=m2[0]})}}
   /* Builder $0 rows hidden; total not polluted */
   if(location.pathname.indexOf('pricing')>-1){
-   document.querySelectorAll('div,li').forEach(function(e){var t=T(e);if(t.length<90&&/^(Additional crew|Deliverables and add-ons|VR)\b/.test(t)&&/\$0$/.test(t)&&!e.closest('dialog'))hide(e)});
+   document.querySelectorAll('div,li').forEach(function(e){var t=T(e);if(t.length<90&&/^(Additional crew|Deliverables and add-ons|VR)\b/.test(t)&&/\$0$/.test(t)&&!e.closest('[role=dialog],dialog,.r2rd-ov'))hide(e)});
    var main=document.querySelector('main')||document.body;
-   if(/Not selected yet/.test(main.textContent)){main.querySelectorAll('div,span').forEach(function(e){if(e.children.length===0&&T(e)==='$2,999'&&!e.closest('dialog'))e.textContent='$0'})}
+   if(/Not selected yet/.test(main.textContent)){main.querySelectorAll('div,span').forEach(function(e){if(e.children.length===0&&T(e)==='$2,999'&&!e.closest('[role=dialog],dialog,.r2rd-ov'))e.textContent='$0'})}
   }
   /* Services cards */
   if(location.pathname.indexOf('services')>-1){document.querySelectorAll('img').forEach(function(im){if(im.getBoundingClientRect().width>180){im.style.height='280px';im.style.maxHeight='280px';im.style.width='100%';im.style.objectFit='cover'}})}
@@ -118,7 +118,7 @@ setInterval(force,50);force();
 
 /* v11 builder/compare/VR/lightbox */
 (function(){function run(){try{
-if(location.pathname.indexOf('pricing')>-1){document.querySelectorAll('div,li').forEach(function(e){var t=e.textContent.replace(/\s+/g,' ').trim();if(t.length<100&&/^(Additional crew|Deliverables and add-ons|VR)\b/.test(t)&&/\s\$0$/.test(t)&&!e.closest('dialog'))e.style.setProperty('display','none','important')});
+if(location.pathname.indexOf('pricing')>-1){document.querySelectorAll('div,li').forEach(function(e){var t=e.textContent.replace(/\s+/g,' ').trim();if(t.length<100&&/^(Additional crew|Deliverables and add-ons|VR)\b/.test(t)&&/\s\$0$/.test(t)&&!e.closest('[role=dialog],dialog,.r2rd-ov'))e.style.setProperty('display','none','important')});
 var dlg=document.querySelector('dialog');if(dlg){var s=[].slice.call(dlg.querySelectorAll('select')).filter(function(x){return /Unforgettable/.test(x.textContent)});if(s.length){var m=s[0].options[s[0].selectedIndex].text.match(/\$[0-9,]+/);dlg.querySelectorAll('*').forEach(function(e){if(e.children.length===0&&e.textContent.trim()==='$0'&&m)e.textContent=m[0]})}}}
 if(location.pathname.indexOf('vr')>-1){var all=[].slice.call(document.querySelectorAll('h1,h2,h3'));var ben=all.filter(function(h){return /Why couples add VR/.test(h.textContent)})[0];var hero=all.filter(function(h){return /Test It Out in VR/.test(h.textContent)})[0];if(ben&&hero&&ben.compareDocumentPosition(hero)&Node.DOCUMENT_POSITION_FOLLOWING){var b=ben;while(b.parentElement&&b.parentElement.textContent.indexOf('Test It Out in VR')<0)b=b.parentElement;var h=hero;while(h.parentElement&&!h.parentElement.contains(b))h=h.parentElement;if(h.parentElement&&h.parentElement.contains(b))h.parentElement.insertBefore(b,h.nextSibling)}}
 }catch(e){}}
@@ -129,14 +129,14 @@ window.addEventListener('click',function(ev){if(!/(photoshoots|wedding-gallery|e
 
 /* v12 fast re-render patch */
 (function(){var st=document.createElement('style');st.textContent='.r2r-pricefix{font-size:0!important}.r2r-pricefix::after{content:attr(data-price);font-size:16px}';document.head.appendChild(st);function run(){try{
-if(location.pathname.indexOf('pricing')>-1){document.querySelectorAll('div,li').forEach(function(e){var t=e.textContent.replace(/\s+/g,' ').trim();if(t.length<100&&/^(Additional crew|Deliverables and add-ons|VR)\b/.test(t)&&/\s\$0$/.test(t)&&!e.closest('dialog'))e.style.setProperty('display','none','important')});var dlg=document.querySelector('dialog');if(dlg){var s=[].slice.call(dlg.querySelectorAll('select')).filter(function(x){return /Unforgettable/.test(x.textContent)});if(s.length){var m=s[0].options[s[0].selectedIndex].text.match(/\$[0-9,]+/);dlg.querySelectorAll('*').forEach(function(e){if(e.children.length===0&&e.textContent.trim()==='$0'&&m){e.textContent=m[0];e.classList.add('r2r-pricefix');e.setAttribute('data-price',m[0])}})}}}
+if(location.pathname.indexOf('pricing')>-1){document.querySelectorAll('div,li').forEach(function(e){var t=e.textContent.replace(/\s+/g,' ').trim();if(t.length<100&&/^(Additional crew|Deliverables and add-ons|VR)\b/.test(t)&&/\s\$0$/.test(t)&&!e.closest('[role=dialog],dialog,.r2rd-ov'))e.style.setProperty('display','none','important')});var dlg=document.querySelector('dialog');if(dlg){var s=[].slice.call(dlg.querySelectorAll('select')).filter(function(x){return /Unforgettable/.test(x.textContent)});if(s.length){var m=s[0].options[s[0].selectedIndex].text.match(/\$[0-9,]+/);dlg.querySelectorAll('*').forEach(function(e){if(e.children.length===0&&e.textContent.trim()==='$0'&&m){e.textContent=m[0];e.classList.add('r2r-pricefix');e.setAttribute('data-price',m[0])}})}}}
 }catch(e){}}setInterval(run,10);run()})();
 
 
 /* v13 row-climb builder/compare, VR transform, Book smallest ancestor */
 (function(){function run(){try{
 if(location.pathname.indexOf('pricing')>-1){
- document.querySelectorAll('div,span,td').forEach(function(e){if(e.children.length===0&&e.textContent.trim()==='$0'&&!e.closest('dialog')){var p=e;for(var i=0;i<5&&p;i++){var t=p.textContent.replace(/\s+/g,' ').trim();if(/^(Additional crew|Deliverables and add-ons|VR)\b/.test(t)&&t.length<100){p.style.setProperty('display','none','important');break}p=p.parentElement}}});
+ document.querySelectorAll('div,span,td').forEach(function(e){if(e.children.length===0&&e.textContent.trim()==='$0'&&!e.closest('[role=dialog],dialog,.r2rd-ov')){var p=e;for(var i=0;i<5&&p;i++){var t=p.textContent.replace(/\s+/g,' ').trim();if(/^(Additional crew|Deliverables and add-ons|VR)\b/.test(t)&&t.length<100){p.style.setProperty('display','none','important');break}p=p.parentElement}}});
  var dlg=document.querySelector('dialog');if(dlg){var s=[].slice.call(dlg.querySelectorAll('select'));if(s.length){var m=s[0].options[s[0].selectedIndex].text.match(/\$[0-9,]+/);if(m){var w=document.createTreeWalker(dlg,NodeFilter.SHOW_TEXT);var n;while(n=w.nextNode()){if(n.nodeValue.trim()==='$0')n.nodeValue=m[0]}}}}}
 
 if(location.pathname.indexOf('vr')>-1){var hs=[].slice.call(document.querySelectorAll('h1,h2,h3'));var ben=hs.filter(function(h){return /Why couples add VR/.test(h.textContent)})[0];var hero=hs.filter(function(h){return /Test It Out in VR/.test(h.textContent)})[0];if(ben&&hero){var b=ben;while(b.parentElement&&b.parentElement.textContent.indexOf('Test It Out in VR')<0)b=b.parentElement;var h=hero;while(h.parentElement&&!h.parentElement.contains(b))h=h.parentElement;var br=b.getBoundingClientRect(),hr=h.getBoundingClientRect();if(br.top<hr.top){b.style.setProperty('transform','translateY('+(hr.height+40)+'px)','important');h.style.setProperty('transform','translateY(-'+(br.height+40)+'px)','important')}}}
