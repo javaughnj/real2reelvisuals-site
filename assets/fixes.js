@@ -60,6 +60,9 @@ function run(){
    var ben=hs.filter(function(h){return /Why couples add VR|Benefits of VR/.test(T(h))})[0];
    var hero=hs.filter(function(h){return /Test It Out in VR/.test(T(h))})[0];
    if(ben&&hero){
+
+/* sidebar $0 cleanup standalone */
+(function(){function fix(){if(location.pathname.indexOf('pricing')<0)return;document.querySelectorAll('div,li,p,span').forEach(function(el){var t=(el.textContent||'').replace(/\s+/g,' ').trim();if(/^(Additional crew|Additional team|Deliverables|Deliverables and add-ons|VR|VR experience)\b.*\$0(\.00)?$/.test(t)&&t.length<90&&el.children.length<5)el.style.setProperty('display','none','important');});}fix();setInterval(fix,500);new MutationObserver(fix).observe(document.body,{childList:true,subtree:true});})();
     var b=ben;while(b.parentElement&&b.parentElement.textContent.indexOf('Test It Out in VR')<0)b=b.parentElement;
     var h=hero;while(h.parentElement&&!h.parentElement.contains(b))h=h.parentElement;
     var parent=h.parentElement;
@@ -205,3 +208,6 @@ if(location.pathname.indexOf('wedding-gallery')>-1){var imgs=[].slice.call(docum
 
 /* v27 hide breakdown, wedding view first12 */
 (function(){function norm(s){return (s||'').replace(/\s+/g,' ').trim()}function run(){try{if(location.pathname.indexOf('pricing')>-1){document.querySelectorAll('*').forEach(function(e){if(e.children.length===0&&norm(e.textContent)==='Price breakdown'){var p=e.parentElement;if(p)p.style.setProperty('display','none','important')}})}if(location.pathname.indexOf('wedding-gallery')>-1){var vs=[].slice.call(document.querySelectorAll('button')).filter(function(b){return norm(b.textContent)==='View photo'});vs.forEach(function(b,i){b.style.display=i<12?'':'none'})}}catch(e){}}setInterval(run,20);run()})();
+
+/* v33 sidebar cleanup */
+(function(){function fix(){if(location.pathname.indexOf('pricing')<0)return;document.querySelectorAll('div,li,p,span').forEach(function(el){var t=(el.textContent||'').replace(/\s+/g,' ').trim();if(/^(Additional crew|Additional team|Deliverables|Deliverables and add-ons|VR|VR experience)\b.*\$0(\.00)?$/.test(t)&&t.length<90&&el.children.length<5)el.style.setProperty('display','none','important');});}fix();setInterval(fix,300);})();
