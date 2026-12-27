@@ -14,11 +14,18 @@ jobs:
         run: |
           python3 - <<'PY'
           import urllib.request, re, os
-          html=urllib.request.urlopen('https://real2reelvisuals.webflow.io/',timeout=60).read().decode('utf-8','replace')
-          hs=html.rfind('<style>',0,html.index('body{background:#f7f3ed'))
+          req=urllib.request.Request('https://real2reelvisuals.webflow.io/',headers={'User-Agent':'Mozilla/5.0'})
+          html=urllib.request.urlopen(req,timeout=60).read().decode('utf-8','replace')
+          print('html',len(html))
           he=html.index('</head>')
+          styles=[m.start() for m in re.finditer(r'<style[^>]*>',html[:he])]
+          print('head styles',styles)
+          print('head tail',html[he-3000:he][:1000])
+          hs=styles[-1]
           head=html[hs:he].strip()
-          fs=html.index('<script>(function(){var p=location.pathname')
+          m=re.search(r'var p=location\.pathname',html)
+          print('footer marker',m.start() if m else None)
+          fs=html.rfind('<script',0,m.start())
           fe=html.rindex('</body>')
           footer=html[fs:fe].strip()
           os.makedirs('assets',exist_ok=True); os.makedirs('source',exist_ok=True)
