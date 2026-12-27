@@ -100,3 +100,7 @@ run();
 setInterval(run,300);
 
 })();
+
+
+/* v9 Book Your Date capture intercept (HoneyBook handler bypass) */
+document.addEventListener('click',function(ev){var a=ev.target.closest('a');if(!a||!/BOOK YOUR DATE/i.test(a.textContent))return;var p=a,pkg=null,price=null;for(var i=0;i<10&&p;i++){var t=p.textContent.replace(/\s+/g,' ');var m=t.match(/(The Unforgettable Wedding|The Noble Wedding|The Grand Wedding|The Royal Wedding \(VR Experience\))/);if(m&&!pkg){pkg=m[1];var pr=t.slice(t.indexOf(m[1])).match(/\$([0-9,]{4,})/);if(pr)price=pr[1].replace(/,/g,'');break}p=p.parentElement}if(pkg){ev.preventDefault();ev.stopPropagation();ev.stopImmediatePropagation();location.href='/contact-us?package='+encodeURIComponent(pkg)+(price?'&price='+price:'')+'&service='+encodeURIComponent('Photography & Videography')}},true);
