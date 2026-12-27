@@ -74,6 +74,9 @@ if(sels.length<2)return;
 document.querySelectorAll('div,span,td,th').forEach(function(e){if(e.children.length===0&&e.textContent.trim()==='Price'&&e.nextElementSibling&&e.nextElementSibling.textContent.trim()==='$0'){var m=sels[0].options[sels[0].selectedIndex].text.match(/\$[0-9,]+/);if(m)e.nextElementSibling.textContent=m[0]}});
 }catch(e){}},700);
 
+/* v7 restore builder totals outside dialog */
+setInterval(function(){try{if(location.pathname.indexOf('pricing')<0)return;var main=document.querySelector('main');if(!main)return;var notSel=/Not selected yet/.test(main.textContent);if(notSel){main.querySelectorAll('div,span').forEach(function(e){if(e.children.length===0&&e.textContent.trim()==='$2,999')e.textContent='$0'})}}catch(e){}},200);
+
 /* v6 */
 (function(){function run(){try{
 var sels=[].slice.call(document.querySelectorAll('select')).filter(function(s){return /Unforgettable/.test(s.textContent)});
