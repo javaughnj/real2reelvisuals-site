@@ -96,3 +96,7 @@ function openLightbox(btn){lbItems=Array.prototype.slice.call(document.querySele
 (function(){function fix(){var m=document.querySelector('nav[aria-label="Mobile menu"]');if(m&&!m.classList.contains('r2r-open')){m.style.setProperty('display','none','important');}if(m&&m.classList.contains('r2r-open')){m.style.setProperty('display','flex','important');m.style.setProperty('position','fixed','important');m.style.setProperty('inset','0','important');m.style.setProperty('z-index','9998','important');m.style.setProperty('background','#141414','important');}
 document.querySelectorAll('#cyw-breakdown,#cyw-summary,[id*="breakdown" i]').forEach(function(box){Array.prototype.slice.call(box.children).forEach(function(row){var t=(row.textContent||'').replace(/\s+/g,' ').trim();if(/\$0(\.00)?$/.test(t))row.remove();});});}
 fix();setInterval(fix,800);new MutationObserver(fix).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class','style']});})();
+
+;
+/* VR top */
+(function(){function vt(){if(location.pathname!==='/'&&location.pathname!==='/home')return;var h=null;document.querySelectorAll('h2').forEach(function(x){if(!h&&x.textContent.indexOf('Step inside your wedding in VR ')>-1)h=x});if(!h)return;var s=h.closest('section')||h.parentElement;var n=document.querySelector('nav');if(!n||!n.parentNode)return;if(s.previousElementSibling===n)return;n.parentNode.insertBefore(s,n.nextSibling)}vt();[300,1000,2200].forEach(function(m){setTimeout(vt,m)});})();
